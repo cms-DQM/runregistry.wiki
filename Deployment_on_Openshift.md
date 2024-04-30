@@ -39,7 +39,7 @@ nginx <-->|/*| fe
 be <--> redis
 ```
 
-## Procedure
+## Procedure for the first deployment
 
 ### Creating a new Web Service
 
