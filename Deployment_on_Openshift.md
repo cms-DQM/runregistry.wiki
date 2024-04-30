@@ -12,7 +12,7 @@ Deploying on OpenShift allows you to manage the deployment from your own compute
 
 ## Overview
 
-The main functionality of Run Registry runs in two containers: `runregistry-backend` and `runregistry-frontend`.
+The main functionality of Run Registry runs in two containers: `runregistry-backend` and `runregistry-frontend`. Those containers are built locally and pushed to CERN's image registry (`registry.cern.ch`).
 
 The main route to the application is managed by an nginx server, which is accompanied by an [`oauth2-proxy`](https://github.com/oauth2-proxy/oauth2-proxy), for authenticating. 
 
@@ -118,4 +118,39 @@ sudo docker push registry.cern.ch/cms-dqmdc/runregistry-backend
 cd runregistry_frontend
 sudo docker build -t registry.cern.ch/cms-dqmdc/runregistry-frontend . --network=host
 sudo docker push registry.cern.ch/cms-dqmdc/runregistry-frontend
+```
+
+### Import the images to your project
+
+1. Go to PaaS and copy the login command:
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/9f915c06-d2e4-444f-accb-d3f43d5c7146)
+
+2. Run the command you copied in a terminal on your computer (requires `oc`).
+3. Select your PaaS project by name
+
+```bash
+oc project <your project name>
+```
+
+4. Import the two docker images you uploaded:
+
+```bash
+oc import-image runregistry-backend --from=registry.cern.ch/cms-dqmdc/runregistry-backend --confirm
+oc import-image runregistry-frontend --from=registry.cern.ch/cms-dqmdc/runregistry-frontend --confirm
+```
+
+### Deploy the secrets
+
+Three secrets are required for the deployment:
+- The backend secret, for configuring the backend,
+- The frontend secret, for configuring the frontend and
+- The grid certificate secret, for storing a grid certificate, used for accessing DQMGUI.
+
+The secret files supplied in this repository (`deployment/prod/secrets`) are empty by default, and you will have to fill them by hand (or script) during this step. If you're going to change the files directly, you will have to encode the values with `base64` (e.g. `echo <my secret value> -n | base64`). Else, you can leave them empty, and change the values from the PaaS website.
+
+1. Apply the secrets:
+
+```bash
+oc apply -f deployment/prod/secrets
 ```
