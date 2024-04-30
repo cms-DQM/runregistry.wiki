@@ -162,8 +162,7 @@ oc apply -f deployment/prod/secrets
 ![image](https://github.com/cms-DQM/runregistry/assets/8612771/29378d23-bb8b-4be2-a25b-1e98e19ebf41)
 
 2. Edit the secrets. Modify the values as follows, and then click `Save`:
-
-  1. Backend
+  * Backend
 
 | Key | Description | 
 | --- | ----------- |
@@ -177,10 +176,32 @@ oc apply -f deployment/prod/secrets
 | `ENV` | Selects a preset of configuration values found in [`config.js`](https://github.com/cms-DQM/runregistry/blob/master/runregistry_backend/config/config.js). Put `prod_kubernetes` for production. | 
 | `NODE_ENV` | Put `production`. | 
 
-
-  2. Frontend 
+  * Frontend 
 
 | Key | Description | 
 | --- | ----------- |
 | `ENV` | Selects a preset of configuration values found in [`config.js`](https://github.com/cms-DQM/runregistry/blob/master/runregistry_frontend/config/config.js). Put `kubernetes` for production. | 
 | `NODE_ENV` | Put `production`. | 
+
+  * Grid certificate
+
+| Key | Description | 
+| --- | ----------- |
+| `usercert.pem` | Paste the contents of a valid `usercert.pem` file. | 
+| `userkey.pem` | Paste the contents of a valid `userkey.pem` file. | 
+
+### Deploy the actual `Deployment`s
+
+1. Run
+
+```bash
+oc apply -f deployment/prod/deployments
+```
+
+### Deploy the `Service`s:
+
+1. Run
+
+```bash
+oc apply -f deployment/prod/services
+```
