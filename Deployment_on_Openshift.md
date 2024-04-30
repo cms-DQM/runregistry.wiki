@@ -192,15 +192,11 @@ oc apply -f deployment/prod/secrets
 
 ### Deploy the `ConfigMap`s
 
-1. Run
-
 ```bash
 oc apply -f deployment/prod/configmaps
 ```
 
 ### Deploy the actual `Deployment`s
-
-1. Run
 
 ```bash
 oc apply -f deployment/prod/deployments
@@ -208,15 +204,11 @@ oc apply -f deployment/prod/deployments
 
 ### Deploy the `Service`s
 
-1. Run
-
 ```bash
 oc apply -f deployment/prod/services
 ```
 
 ### Deploy the `Route`s
-
-1. Run
 
 ```bash
 oc apply -f deployment/prod/routes.yaml
@@ -229,3 +221,11 @@ oc rollout restart deployment/nginx
 oc rollout restart deployment/runregistry-backend
 oc rollout restart deployment/runregistry-frontend
 ```
+
+## Redeploying
+
+Once the first deployment is complete, and assuming you only want to modify the docker images, you will only need to re-run the following steps:
+
+1. Rebuild and push the docker images to `registry.cern.ch` ([here](#build-and-push-the-docker-images)).
+2. Import the images to PaaS again ([here](#import-the-images-to-your-project))
+3. Restart the services ([here](#restart-if-needed))
