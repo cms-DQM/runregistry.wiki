@@ -5,8 +5,9 @@ Deploying on OpenShift allows you to manage the deployment from your own compute
 
 ## Requirements
 
-- Docker image for the frontend, pushed to [cms-dqmdc/runregistry-frontend](https://registry.cern.ch/harbor/projects/3657/repositories/runregistry-frontend) 
-- Docker image for the backend, pushed to [cms-dqmdc/runregistry-backend](https://registry.cern.ch/harbor/projects/3657/repositories/runregistry-backend)
+- `docker` installed on your computer or on LXPLUS, in order to build the docker images:
+  - The frontend is pushed to [cms-dqmdc/runregistry-frontend](https://registry.cern.ch/harbor/projects/3657/repositories/runregistry-frontend) 
+  - The backend is pushed to [cms-dqmdc/runregistry-backend](https://registry.cern.ch/harbor/projects/3657/repositories/runregistry-backend)
 - The `oc` (Openshift commandline) tool. Instructions on how to download it on your computer can be found [here](https://paas.docs.cern.ch/1._Getting_Started/5-installing-cli/).
 
 ## Overview
@@ -74,7 +75,6 @@ The project should now have been created, and you can manage it using the `oc` u
 
 ### Add the SSO Proxy
 
-
 1. Open and select your project on PaaS.
 2. Navigate to `Developer` > `Topology`
 3. Right click in the empty space and `Add to Project` > `Helm Charts`.
@@ -86,3 +86,36 @@ The project should now have been created, and you can manage it using the `oc` u
 6. Then select `YAML view` and paste the contents of the `deployment/prod/sso_proxy_helmchart.yaml`
 7. Click on `Create`.
 
+### Build and push the docker images
+
+1. Clone this repository to your computer.
+2. Go to [CERN image registry](https://registry.cern.ch) and click on your profile > `User profile`:
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/efb0a07f-51b1-4020-9a6e-9bafaf7288fb)
+
+3. Copy the `CLI secret`:
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/4a2befae-66ca-4a78-a6c0-181c46d408ce)
+
+4. On your computer, run:
+
+```bash
+docker login registry.cern.ch
+```
+Use your CERN account name and the CLI secret you copied.
+
+5. Build and push the backend image:
+
+```bash 
+cd runregistry_backend
+sudo docker build -t registry.cern.ch/cms-dqmdc/runregistry-backend . --network=host
+sudo docker push registry.cern.ch/cms-dqmdc/runregistry-backend
+```
+
+6. Build and push the frontend image:
+
+```bash 
+cd runregistry_frontend
+sudo docker build -t registry.cern.ch/cms-dqmdc/runregistry-frontend . --network=host
+sudo docker push registry.cern.ch/cms-dqmdc/runregistry-frontend
+```
