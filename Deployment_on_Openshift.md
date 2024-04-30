@@ -66,3 +66,8 @@ The project should now have been created, and you can manage it using the `oc` u
 ![image](https://github.com/cms-DQM/runregistry/assets/8612771/91909e08-6a58-45b0-a7ed-e068703ae5f2)
 
 5. Leave all fields to the default values, but select version `5-el8` (the newer version do not seem to work properly):
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/e7c13f1d-8ee5-481e-9599-763b7ffc3530)
+
+> [!NOTE]
+> This procedure also creates a secret to connect to the Redis instance. You can find it under `Administrator` > `Workloads` > `Secrets` > `redis`
