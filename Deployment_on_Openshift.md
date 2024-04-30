@@ -71,3 +71,18 @@ The project should now have been created, and you can manage it using the `oc` u
 
 > [!NOTE]
 > This procedure also creates a secret to connect to the Redis instance. You can find it under `Administrator` > `Workloads` > `Secrets` > `redis`
+
+### Add the SSO Proxy
+
+
+1. Open and select your project on PaaS.
+2. Navigate to `Developer` > `Topology`
+3. Right click in the empty space and `Add to Project` > `Helm Charts`.
+4. Select `Cern Auth Proxy` and `Create`.
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/dce05405-0d9d-4f0a-a345-676515e0ef6f)
+
+5. In the `Create Helm Release` form, select the latest `Chart version`.
+6. Then select `YAML view` and paste the contents of the `deployment/prod/sso_proxy_helmchart.yaml`
+7. Click on `Create`.
+
