@@ -38,4 +38,31 @@ nginx <-->|/*| fe
 be <--> redis
 ```
 
-## 
+## Procedure
+
+### Creating a new Web Service
+
+1. Head over to [CERN's Web Services Portal](https://webservices-portal.web.cern.ch/) and create a new PaaS Project:
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/87e15556-68c8-4d95-9f57-a4c9488a4dad)
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/ce95f053-1d93-4e5f-9d92-d33913cd3e18)
+
+The project should now have been created, and you can manage it using the `oc` utility, and [the PaaS website](https://paas.cern.ch).
+
+### Add Redis
+
+1. Open and select your project on PaaS.
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/a29975b0-309d-4709-bbfe-630f5697a9de)
+
+2. Navigate to `Developer` > `Topology`
+3. Right click in the empty space and `Add to Project` > `From Catalog`.
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/6b4af1d5-59a3-4627-9e1f-d5487861cdb3)
+
+4. Select `Redis`, and click `Instantiate Template`.
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/91909e08-6a58-45b0-a7ed-e068703ae5f2)
+
+5. Leave all fields to the default values, but select version `5-el8` (the newer version do not seem to work properly):
