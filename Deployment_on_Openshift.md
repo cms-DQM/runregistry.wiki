@@ -190,6 +190,14 @@ oc apply -f deployment/prod/secrets
 | `usercert.pem` | Paste the contents of a valid `usercert.pem` file. | 
 | `userkey.pem` | Paste the contents of a valid `userkey.pem` file. | 
 
+### Deploy the `ConfigMap`s
+
+1. Run
+
+```bash
+oc apply -f deployment/prod/configmaps
+```
+
 ### Deploy the actual `Deployment`s
 
 1. Run
@@ -212,4 +220,12 @@ oc apply -f deployment/prod/services
 
 ```bash
 oc apply -f deployment/prod/routes.yaml
+```
+
+### Restart if needed
+
+```bash
+oc rollout restart deployment/nginx
+oc rollout restart deployment/runregistry-backend
+oc rollout restart deployment/runregistry-frontend
 ```
