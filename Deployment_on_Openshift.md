@@ -163,7 +163,7 @@ oc apply -f deployment/prod/secrets
 
 2. Edit the secrets. Modify the values as follows:
 
-  1. 
+  1. Backend
 
 | Key | Description | 
 | --- | ----------- |
@@ -172,3 +172,7 @@ oc apply -f deployment/prod/secrets
 | `DB_PASSWORD` | Database password | 
 | `DB_PORT` | Database port, namely the one for the DBoD instance used for Run Registry | 
 | `REDIS_HOST` | The name of the Redis you deployed earlier. It should be `redis`. | 
+| `REDIS_PORT` | The port of the Redis you deployed earlier. It should be . | 
+| `ENV` | Selects a preset of configuration values found in [`config.js`](https://github.com/cms-DQM/runregistry/blob/master/runregistry_backend/config/config.js). Put `prod_kubernetes` for production. | 
+| `NODE_ENV` | Put `production` | 
+| 
