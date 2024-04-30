@@ -198,7 +198,7 @@ oc apply -f deployment/prod/secrets
 oc apply -f deployment/prod/deployments
 ```
 
-### Deploy the `Service`s:
+### Deploy the `Service`s
 
 1. Run
 
@@ -206,7 +206,7 @@ oc apply -f deployment/prod/deployments
 oc apply -f deployment/prod/services
 ```
 
-### Deploy the `Route`s:
+### Deploy the `Route`s
 
 1. Run
 
