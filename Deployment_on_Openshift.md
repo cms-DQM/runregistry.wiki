@@ -143,9 +143,9 @@ oc import-image runregistry-frontend --from=registry.cern.ch/cms-dqmdc/runregist
 ### Deploy the secrets
 
 Three secrets are required for the deployment:
-- The backend secret, for configuring the backend,
-- The frontend secret, for configuring the frontend and
-- The grid certificate secret, for storing a grid certificate, used for accessing DQMGUI.
+- The `runregistry-backend-secret`, for configuring the backend,
+- The `runregistry-frontend-secret`, for configuring the frontend and
+- The `grid-cert-secret`, for storing a grid certificate, used for accessing DQMGUI.
 
 The secret files supplied in this repository (`deployment/prod/secrets`) are empty by default, and you will have to fill them by hand (or script) during this step. If you're going to change the files directly, you will have to encode the values with `base64` (e.g. `echo <my secret value> -n | base64`). Else, you can leave them empty, and change the values from the PaaS website.
 
@@ -154,3 +154,21 @@ The secret files supplied in this repository (`deployment/prod/secrets`) are emp
 ```bash
 oc apply -f deployment/prod/secrets
 ```
+
+2. Verify that the secrets were applied by going to the PaaS website and navigating to `Administrator` > `Workloads` > `Secrets`. They should all have keys but no values listed, when selecting a secret and clicking `Actions` > `Edit Secret`.
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/79ad6eb3-ebad-4b99-99c1-f994ed65f4fa)
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/29378d23-bb8b-4be2-a25b-1e98e19ebf41)
+
+2. Edit the secrets. Modify the values as follows:
+
+  1. 
+
+| Key | Description | 
+| --- | ----------- |
+| `DB_HOSTNAME` | Database hostname | 
+| `DB_USERNAME` | Database username |
+| `DB_PASSWORD` | Database password | 
+| `DB_PORT` | Database port, namely the one for the DBoD instance used for Run Registry | 
+| `REDIS_HOST` | The name of the Redis you deployed earlier. It should be `redis`. | 
