@@ -205,3 +205,11 @@ oc apply -f deployment/prod/deployments
 ```bash
 oc apply -f deployment/prod/services
 ```
+
+### Deploy the `Route`s:
+
+1. Run
+
+```bash
+oc apply -f deployment/prod/routes.yaml
+```
