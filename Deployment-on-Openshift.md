@@ -222,6 +222,64 @@ oc rollout restart deployment/runregistry-backend
 oc rollout restart deployment/runregistry-frontend
 ```
 
+### Update the application permissions
+
+1. Navigate to [CERN's Application Portal](https://application-portal.web.cern.ch/)
+2. Find the registration for your application. Its name should be something like `webframeworks-paas-<your application name>`.
+3. Click ![image](https://github.com/cms-DQM/runregistry/assets/8612771/b27c9cce-79dd-4cc9-9046-d20071ffdb67)
+4. For each e-group that has special permissions on Run Registry you will have to add, by hand, an entry:
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/a123cf98-ef6d-4362-bcb8-2a438afc6bf9)
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/80f42006-f307-43e3-afc6-2b0eae64c9dd)
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/4ef61fe9-57c2-458a-bb98-46d8e2c38757)
+
+![image](https://github.com/cms-DQM/runregistry/assets/8612771/631bb51b-4e18-430a-af7e-3253a502adbf)
+
+The e-groups needed are:
+| E-group name | 
+| ------------ | 
+| `cms-dqm-runregistry-online-shifters` |
+| `cms-dqm-runregistry-admins-ctpps` |
+| `cms-dqm-runregistry-experts` |
+| `cms-dqm-runregistry-data-certification` |
+| `cms-shiftlist_shifters_dqm_p5` | 
+| `cms-dqm-runregistry-admins-Castor` |
+| `cms-dqm-runregistry-admins-csc` | 
+| `cms-dqm-runregistry-admins-dt` |
+| `cms-dqm-runregistry-admins-ecal` |
+| `cms-dqm-runregistry-admins-egamma` |
+| `cms-dqm-runregistry-admins-gem` | 
+| `cms-dqm-runregistry-admins-hcal` |
+| `cms-dqm-runregistry-admins-hlt` |
+| `cms-dqm-runregistry-admins-jme` | 
+| `cms-dqm-runregistry-admins-l1t` |
+| `cms-dqm-runregistry-admins-lum` | 
+| `cms-dqm-runregistry-admins-muo` |
+| `cms-dqm-runregistry-admins-rpc` |
+| `cms-dqm-runregistry-admins-tau` |
+| `cms-dqm-runregistry-admins-tracker` |
+| `cms-dqm-runregistry-offline-tracker-shifters` |
+| `cms-dqm-oncall` |
+| `cms-dqm-runregistry-offline-btag-certifiers` |
+| `cms-dqm-runregistry-offline-csc-certifiers` | 
+| `cms-dqm-runregistry-offline-castor-certifiers` |
+| `cms-dqm-runregistry-offline-dt-certifiers` |
+| `cms-dqm-runregistry-offline-ecal-certifiers` |
+| `cms-dqm-runregistry-offline-egamma-certifiers` | 
+| `cms-dqm-runregistry-offline-hcal-certifiers` | 
+| `cms-dqm-runregistry-offline-hlt-certifiers` | 
+| `cms-dqm-runregistry-offline-l1t-certifiers` | 
+| `cms-dqm-runregistry-offline-lum-certifiers` |
+| `cms-dqm-runregistry-offline-muo-certifiers` | 
+| `cms-dqm-runregistry-offline-rpc-certifiers` | 
+| `cms-dqm-runregistry-offline-tracker-certifiers` | 
+| `cms-dqm-runregistry-offline-tau-certifiers` | 
+| `cms-dqm-runregistry-offline-jme-certifiers` | 
+| `cms-dqm-runregistry-offline-ctpps-certifiers` |
+| `cms-dqm-runregistry-offline-gem-certifiers` |
+
 ## Redeploying
 
 Once the first deployment is complete, and assuming you only want to modify the docker images, you will only need to re-run the following steps:
