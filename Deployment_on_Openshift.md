@@ -9,7 +9,15 @@ Deploying on OpenShift allows you to manage the deployment from your own compute
 - Docker image for the backend, pushed to [cms-dqmdc/runregistry-backend](https://registry.cern.ch/harbor/projects/3657/repositories/runregistry-backend)
 - The `oc` (Openshift commandline) tool. Instructions on how to download it on your computer can be found [here](https://paas.docs.cern.ch/1._Getting_Started/5-installing-cli/).
 
-An rough overview of the deployment can be seen below:
+## Overview
+
+The main functionality of Run Registry runs in two containers: `runregistry-backend` and `runregistry-frontend`.
+
+The main route to the application is managed by an nginx server, which is accompanied by an [`oauth2-proxy`](https://github.com/oauth2-proxy/oauth2-proxy), for authenticating. 
+
+The backend requires a `redis` instance, for managing the queues for the JSON creation.
+
+An rough overview of the services and their interactions can be seen below:
 ```mermaid
 graph TD;
 
@@ -21,9 +29,13 @@ subgraph Openshift
     be(Backend@9500)
     fe(Frontend@7001)
     end
+    redis(Redis)
 end
 
 nginx <-->|/auth| sso
 nginx <-->|/api| be 
 nginx <-->|/*| fe
+be <--> redis
 ```
+
+## 
