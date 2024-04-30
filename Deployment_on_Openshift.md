@@ -161,7 +161,7 @@ oc apply -f deployment/prod/secrets
 
 ![image](https://github.com/cms-DQM/runregistry/assets/8612771/29378d23-bb8b-4be2-a25b-1e98e19ebf41)
 
-2. Edit the secrets. Modify the values as follows:
+2. Edit the secrets. Modify the values as follows, and then click `Save`:
 
   1. Backend
 
@@ -170,9 +170,17 @@ oc apply -f deployment/prod/secrets
 | `DB_HOSTNAME` | Database hostname | 
 | `DB_USERNAME` | Database username |
 | `DB_PASSWORD` | Database password | 
+| `DB_NAME` | The name of the database to use in `DB_HOSTNAME` | 
 | `DB_PORT` | Database port, namely the one for the DBoD instance used for Run Registry | 
 | `REDIS_HOST` | The name of the Redis you deployed earlier. It should be `redis`. | 
-| `REDIS_PORT` | The port of the Redis you deployed earlier. It should be . | 
+| `REDIS_PORT` | The port of the Redis you deployed earlier. It should be `6379` by default. | 
 | `ENV` | Selects a preset of configuration values found in [`config.js`](https://github.com/cms-DQM/runregistry/blob/master/runregistry_backend/config/config.js). Put `prod_kubernetes` for production. | 
-| `NODE_ENV` | Put `production` | 
-| 
+| `NODE_ENV` | Put `production`. | 
+
+
+  2. Frontend 
+
+| Key | Description | 
+| --- | ----------- |
+| `ENV` | Selects a preset of configuration values found in [`config.js`](https://github.com/cms-DQM/runregistry/blob/master/runregistry_frontend/config/config.js). Put `kubernetes` for production. | 
+| `NODE_ENV` | Put `production`. | 
