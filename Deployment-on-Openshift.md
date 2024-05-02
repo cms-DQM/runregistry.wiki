@@ -227,6 +227,10 @@ oc rollout restart deployment/runregistry-frontend
 1. Navigate to [CERN's Application Portal](https://application-portal.web.cern.ch/)
 2. Find the registration for your application. Its name should be something like `webframeworks-paas-<your application name>`.
 3. Run the `scripts/runregistry_sso_manager.py` script to update the SSO registration and add all the required roles, mapped to e-groups. You will need either a bearer token (get one by authenticating [here](https://authorization-service-api.web.cern.ch/swagger/index.html)) and using it with `--token`, or by using the `--client-id` and `--client-secret` of an SSO application authorized to manage the Run Registry's SSO registration.
+
+> [!WARNING]
+> The `client-id` and `client-secret` method does not seem to work properly for some reason, and it can only read, not write through the authentication API.
+
 ## Redeploying
 
 Once the first deployment is complete, and assuming you only want to modify the docker images, you will only need to re-run the following steps:
