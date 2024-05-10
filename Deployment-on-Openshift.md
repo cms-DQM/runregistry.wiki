@@ -86,6 +86,9 @@ The project should now have been created, and you can manage it using the `oc` u
 6. Then select `YAML view` and paste the contents of the `deployment/prod/sso_proxy_helmchart.yaml`
 7. Click on `Create`.
 
+> [!NOTE]
+> By default, the SSO proxy will use the `oidc-client-secret` which is automatically created upon PaaS project creation. If you need to use a manually created SSO Application Registration, you will need to modify this secret to use the Client ID and Secrets of the custom SSO Application Registration.
+
 ### Build and push the docker images
 
 1. Clone this repository to your computer.
