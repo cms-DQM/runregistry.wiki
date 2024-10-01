@@ -237,8 +237,32 @@ oc rollout restart deployment/runregistry-frontend
 
 ## Redeploying
 
+### Manually
+
 Once the first deployment is complete, and assuming you only want to modify the docker images, you will only need to re-run the following steps:
 
 1. Rebuild and push the docker images to `registry.cern.ch` ([here](#build-and-push-the-docker-images)).
 2. Import the images to PaaS again ([here](#import-the-images-to-your-project))
 3. Restart the services ([here](#restart-if-needed))
+
+### Using `npm` commands
+
+For convenience, `npm` commands have been added to the backend's and frontend's `package.json`.
+
+Backend:
+
+```bash
+cd runregistry_backend
+oc login  # Replace with the command with paas.cern.ch
+oc project dev-cmsrunregistry  # Remove "dev-" to redeploy the production instance
+docker login registry.cern.ch  # You will be asked for the registry.cern.ch username and password
+npm run docker_build_and_push --mytag <new tag>  # Replace <new tag> with the new version you are uploading, keep the vX.Y.Z convention
+npm run openshift_import_and_restart  # The deployment will automatically get the latest image you just uploaded
+```
+
+Frontend:
+
+```bash
+cd runregistry_frontend
+# The exact same commands.
+```
