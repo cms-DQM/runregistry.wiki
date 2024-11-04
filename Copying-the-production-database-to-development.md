@@ -28,6 +28,9 @@ export PGUSER=
 export PGHOST=
 export PGPORT=
 
+# Replace with the login command you copy from https://paas.cern.ch
+oc login --token=sha256~<token> --server=https://api.paas.okd.cern.ch
+
 oc project dev-cmsrunregistry && \
 oc scale deploy runregistry-backend --replicas=0 && \  # Stop the currently running dev instance
 dropdb 'runregistry_database_dev' && \  # Drop its database
