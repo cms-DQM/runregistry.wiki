@@ -1,6 +1,6 @@
 ## Introduction
 
-For debugging, it might be helpful to have a copy of the production data in the development instance, in order to check the effect a change has in the original data.
+For debugging, it might be helpful to have a copy of the [production data](https://cmsrunregistry.web.cern.ch/) in [the development instance](https://dev-cmsrunregistry.web.cern.ch/), in order to check the effect a change has in the original data.
 
 
 ## Requirements
