@@ -16,7 +16,9 @@ To make this copy, you will be needing:
 > `lxplus` covers all requirements, and works fine with this procedure.
 
 
-## Procedure
+## Procedure 
+
+### DBoD to DBoD
 
 > [!NOTE]
 > Since we're copying from one database to another in the same host, we just set the `PG` variables once, and they are re-used for all postgres-related commands. 
@@ -42,4 +44,14 @@ unset PGPASSWORD
 unset PGUSER
 unset PGHOST
 unset PGPORT
+```
+
+### DBoD to local postgres instance
+
+On your local machine
+
+```bash
+PGPASSWORD=<local postgres password> dropdb run_registry -U postgres
+PGPASSWORD=<local postgres password> createdb run_registry -U postgres
+PGHOST=<DBoD hostname> PGPASSWORD=<DBoD pass> PGPORT=<DBoD port> PGUSER=<DBoD username> pg_dump -d 'runregistry_database' | PGPASSWORD=<local postgres password> PGUSER=<local postgres user> PGHOST=localhost psql 'run_registry'
 ```
