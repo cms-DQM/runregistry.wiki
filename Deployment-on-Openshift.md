@@ -74,22 +74,6 @@ The project should now have been created, and you can manage it using the `oc` u
 > [!NOTE]
 > This procedure also creates a secret to connect to the Redis instance. You can find it under `Administrator` > `Workloads` > `Secrets` > `redis`
 
-### Add the SSO Proxy
-
-1. Open and select your project on PaaS.
-2. Navigate to `Developer` > `Topology`
-3. Right click in the empty space and `Add to Project` > `Helm Charts`.
-4. Select `Cern Auth Proxy` and `Create`.
-
-![image](https://github.com/cms-DQM/runregistry/assets/8612771/dce05405-0d9d-4f0a-a345-676515e0ef6f)
-
-5. In the `Create Helm Release` form, select the latest `Chart version`.
-6. Then select `YAML view` and paste the contents of the `deployment/prod/sso_proxy_helmchart.yaml`
-7. Click on `Create`.
-
-> [!NOTE]
-> By default, the SSO proxy will use the `oidc-client-secret` which is automatically created upon PaaS project creation. If you need to use a manually created SSO Application Registration, you will need to modify this secret to use the Client ID and Secrets of the custom SSO Application Registration.
-
 ### Build and push the docker images
 
 1. Clone this repository to your computer.
@@ -146,12 +130,16 @@ oc import-image runregistry-frontend --from=registry.cern.ch/cms-dqmdc/runregist
 
 ### Deploy the secrets
 
-Three secrets are required for the deployment:
+Four secrets are required for the deployment:
+- The `custom-oidc-client-secret`, for configureting the `cern-auth-proxy`,
 - The `runregistry-backend-secret`, for configuring the backend,
 - The `runregistry-frontend-secret`, for configuring the frontend and
 - The `grid-cert-secret`, for storing a grid certificate, used for accessing DQMGUI.
 
 The secret files supplied in this repository (`deployment/prod/secrets`) are empty by default, and you will have to fill them by hand (or script) during this step. If you're going to change the files directly, you will have to encode the values with `base64` (e.g. `echo <my secret value> -n | base64`). Else, you can leave them empty, and change the values from the PaaS website.
+
+> [!NOTE]
+> We are using a dedicated SSO Registration to enable Token Exchange. Since the PaaS-managed `oidc-clilent-secret` secret gets overwritten with the `webframeworks-...` SSO Registration on every restart, we are going to deploy the `cern-auth-proxy` resources directly without the Helm Chart and configure the main Deployment to read the OIDC secrets from the dedicated secret `custom-oidc-client-secret`.
 
 1. Apply the secrets:
 
@@ -193,6 +181,12 @@ oc apply -f deployment/prod/secrets
 | --- | ----------- |
 | `usercert.pem` | Paste the contents of a valid `usercert.pem` file. | 
 | `userkey.pem` | Paste the contents of a valid `userkey.pem` file. | 
+
+### Deploy the `cern-auth-proxy`
+
+```bash
+oc apply -f deployment/prod/sso_proxy
+```
 
 ### Deploy the `ConfigMap`s
 
